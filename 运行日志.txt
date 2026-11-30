@@ -1,0 +1,29 @@
+OpenCV 4.5.4 / NumPy 1.21.5
+用 test.jpg，尺寸 (1280, 1706, 3)
+缩放到 1200x900
+
+[题1] 手动核 vs OpenCV 核
+ ksize  sigma     最大差异    手写和      CV和
+     5    1.0    1.735e-18  1.000000  1.000000
+    11    2.5    1.041e-17  1.000000  1.000000
+    21    6.0    1.735e-18  1.000000  1.000000
+已保存 figures/fig1_kernels_2d.png
+已保存 figures/fig1b_kernel_3d.png
+
+[题2] 手写卷积 vs cv2.GaussianBlur（都用 reflect101 边界）
+ ksize  sigma   最大像素差    平均差
+     5    1.0           1    0.5089
+    11    2.5           1    0.5019
+    21    6.0           1    0.5060
+已保存 figures/fig2_filter_compare.png
+
+[题3] 四种边界填充
+已保存 figures/fig3_padding.png
+ 外圈 10 像素平均亮度：
+   原图                      65.522
+   zero 零填充                51.656
+   replicate 边缘复制          65.815
+   reflect 镜像(重复边缘)        65.464
+   reflect101 镜像(不重复)      65.339
+
+图片都在 figures/
