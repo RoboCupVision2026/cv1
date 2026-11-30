@@ -1,0 +1,27 @@
+# 环境报告（作业1 第1题）
+
+- 生成时间: 2026-11-24 19:59:49
+- Python: 3.14.4
+- 平台: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+
+| 检查项 | 结果 | 说明 |
+| --- | --- | --- |
+| Python 版本 | ✅ | Python 3.14.4 \| Linux x86_64 |
+| numpy | ✅ | numpy 2.5.5 |
+| cv2 | ✅ | cv2 5.1.0 |
+| matplotlib | ✅ | matplotlib 3.11.2（Agg 后端），测试图: /mnt/c/Users/32015/Documents/deepseek-harness/default-workspace/cv_homework1/output/env_check.png |
+| 构建信息 | ✅ | GUI: QT5 \| JPEG: build-libjpeg-turbo (ver 3.1.2-70) \| PNG: /usr/local/lib/libpng.so (ver 1.6.59) \| FFMPEG: YES |
+| 常量 | ✅ | IMREAD/BORDER 常量齐全 |
+| cv2 读写图片 | ✅ | PNG 编解码与文件读写正常 |
+| cv2 高斯核 | ✅ | 3x3/5x5 核均归一化，中心权重 0.0853（sigma=1.5） |
+| cv2 高斯模糊 | ✅ | filter2D / GaussianBlur 数值正确，脉冲响应对称 |
+| 通道顺序 | ✅ | 通道顺序为 BGR（cv2 约定），与 RGB 相差一次翻转 |
+| GUI 支持 | ✅ | GUI 可用 |
+| 数据文件 | ❌ | AssertionError: 缺少 haarcascade 数据文件（通常不影响本作业） |
+
+## 安装记录
+
+```text
+$ pip freeze（节选）
+```
+
