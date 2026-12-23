@@ -1,55 +1,59 @@
+# 姓名：朱大为
 import numpy as np
 import matplotlib.pyplot as plt
 import cv2
 
-def gaussian_kernel(ksize,sigma):
-    assert ksize %2==1
 
-    ax=np.arange(ksize)-(ksize-1)/2.0
-    xx,yy=np.meshgrid(ax,ax)
+def gaussian_kernel(ksize, sigma):
+    if ksize <= 0 or ksize % 2 == 0 or sigma <= 0:
+        raise ValueError("核大小必须是正奇数，sigma 必须大于 0")
 
-    kernel=np.exp(-(xx**2+yy**2)/(2.0*sigma**2))
-    kernel /= (2.0*np.pi*sigma**2)
+    ax = np.arange(ksize) - (ksize - 1) / 2.0
+    xx, yy = np.meshgrid(ax, ax)
 
+    kernel = np.exp(-(xx**2 + yy**2) / (2.0 * sigma**2))
+    kernel /= 2.0 * np.pi * sigma**2
     kernel /= kernel.sum()
     return kernel
 
-k=gaussian_kernel(5,1.0)
-print(k)
-print(f"把所有数加起来为{k.sum()}")
 
+params = [(5, 1.0), (21, 6.0), (51, 9.0)]
+fig, axes = plt.subplots(len(params), 3, figsize=(12, 11), squeeze=False)
+fig.suptitle("Gaussian kernel comparison", fontsize=16)
 
-#cv2(冲击核)
-impulse=np.zeros((21,21))
-impulse[10,10]=1.0
-out=cv2.GaussianBlur(impulse,(5,5),1.0)
-cv_k=out[8:13,8:13]
+for row, (ksize, sigma) in enumerate(params):
+    mine = gaussian_kernel(ksize, sigma)
 
-mine=gaussian_kernel(5,1.0)
-diff=np.abs(mine-cv_k).max()
-print(f"手写核与冲击核：最大值={diff:.2e}")
+    # 在中心放一个亮点，取出模糊后中心的 ksize × ksize 区域。
+    size = 2 * ksize + 1
+    center = size // 2
+    impulse = np.zeros((size, size))
+    impulse[center, center] = 1.0
+    out = cv2.GaussianBlur(impulse, (ksize, ksize), sigma)
+    start = center - ksize // 2
+    end = start + ksize
+    cv_k = out[start:end, start:end]
 
-#matplotlib做对比
-fig,axes=plt.subplots(1,3,figsize=(13,12))
-fig.suptitle('两种方式对比',fontsize=14)
+    diff = np.abs(mine - cv_k)
+    print(f"{ksize}×{ksize}，σ={sigma}，核元素之和={mine.sum():.12f}，最大绝对误差={diff.max():.2e}")
 
-im0=axes[0].imshow(mine,cmap='jet')
-axes[0].set_title("手写核")
-axes[0].axis('off')
-fig.colorbar(im0,ax=axes[0],fraction=0.046)
+    vmax = max(mine.max(), cv_k.max())
+    im0 = axes[row, 0].imshow(mine, cmap="viridis", vmin=0, vmax=vmax)
+    axes[row, 0].set_title(f"Manual  |  {ksize}×{ksize}, σ={sigma}")
+    fig.colorbar(im0, ax=axes[row, 0], fraction=0.046)
 
-im1=axes[1].imshow(cv_k,cmap='jet')
-axes[1].set_title("cv冲击核")
-axes[1].axis('off')
-fig.colorbar(im0,ax=axes[1],fraction=0.046)
+    im1 = axes[row, 1].imshow(cv_k, cmap="viridis", vmin=0, vmax=vmax)
+    axes[row, 1].set_title(f"OpenCV  |  {ksize}×{ksize}, σ={sigma}")
+    fig.colorbar(im1, ax=axes[row, 1], fraction=0.046)
 
-im2=axes[2].imshow(mine,cmap='jet')
-axes[2].set_title("手写核")
-axes[2].axis('off')
-fig.colorbar(im2,ax=axes[2],fraction=0.046)
+    im2 = axes[row, 2].imshow(diff, cmap="magma", vmin=0)
+    axes[row, 2].set_title(f"Absolute error  |  max {diff.max():.2e}", pad=18)
+    fig.colorbar(im2, ax=axes[row, 2], fraction=0.046)
 
-plt.tight_layout
-plt.savefig('task2_result.png',dpi=150)
+    for ax in axes[row]:
+        ax.axis("off")
+
+plt.tight_layout()
+plt.savefig("task2_result.png", dpi=150, bbox_inches="tight")
 plt.show()
-
 
