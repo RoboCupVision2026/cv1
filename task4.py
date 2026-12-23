@@ -58,8 +58,8 @@ def filtering_reflect(kernel):
     gray_new = gray_new.astype(np.uint8)
     return gray_new
 
-gray_zero = filtering_zero(kernel1)
-gray_reflect = filtering_reflect(kernel1)
+gray_zero = filtering_zero(kernel3)
+gray_reflect = filtering_reflect(kernel3)
 
 import matplotlib.pyplot as plt
 plt.subplot(131);plt.imshow(gray,cmap="gray",vmin=0,vmax=255);plt.title("origin")
